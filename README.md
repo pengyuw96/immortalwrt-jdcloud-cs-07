@@ -3,15 +3,15 @@
 <p align="center">
   <img alt="ImmortalWrt" src="https://img.shields.io/badge/ImmortalWrt-SNAPSHOT-blue?style=flat-square" />
   <img alt="Kernel" src="https://img.shields.io/badge/Kernel-6.18.64-green?style=flat-square" />
-  <img alt="Date" src="https://img.shields.io/badge/2026--11--26-orange?style=flat-square" />
+  <img alt="Date" src="https://img.shields.io/badge/2026--11--28-orange?style=flat-square" />
   <img alt="Author" src="https://img.shields.io/badge/compiled%20by-grok%20bot-purple?style=flat-square" />
 </p>
 
 面向 **JDCloud RE-CS-07**（`qualcommax/ipq60xx`，`jdcloud,re-cs-07`）的 ImmortalWrt 镜像。当前发布为 **12 MiB** 内核分区配置档 `jdcloud_re-cs-07-12m`，有线 NSS，不含 Wi-Fi。
 
-**2026-11-26** · **compiled by grok bot**
+**2026-11-28** · **compiled by grok bot**
 
-**下载：** [snapshot-cs07-20261126](https://github.com/pengyuw96/immortalwrt-jdcloud-cs-07/releases/tag/snapshot-cs07-20261126)（软件包版本与源码引用见 Release 正文）
+**下载：** [snapshot-cs07-20261128](https://github.com/pengyuw96/immortalwrt-jdcloud-cs-07/releases/tag/snapshot-cs07-20261128)（软件包版本与源码引用见 Release 正文）
 
 ## 构建摘要
 
@@ -21,9 +21,13 @@
 | 版本 | SNAPSHOT `r0-f9b0ce7`（不是官方 25.12.x） |
 | 内核 | Linux 6.18.64 · 12 MiB 内核分区 · compat 2.0 |
 | 目标 | qualcommax/ipq60xx · `jdcloud_re-cs-07-12m` · squashfs |
-| 编译日期 | **2026-11-26**（Asia/Taipei） |
+| 编译日期 | **2026-11-28**（Asia/Singapore） |
 | 作者 | **compiled by grok bot** |
-| 软件源 | [ImmortalWrt packages](https://github.com/immortalwrt/packages) · [ImmortalWrt luci](https://github.com/immortalwrt/luci) · [kenzok8/openwrt-clashoo](https://github.com/kenzok8/openwrt-clashoo) · [kenzok8/openwrt-honk](https://github.com/kenzok8/openwrt-honk) · [kenzok8/openwrt-tower](https://github.com/kenzok8/openwrt-tower) |
+| 软件源 | [ImmortalWrt packages](https://github.com/immortalwrt/packages) · [ImmortalWrt luci](https://github.com/immortalwrt/luci) · [kenzok8/openwrt-clashoo](https://github.com/kenzok8/openwrt-clashoo) · [kenzok8/openwrt-honk](https://github.com/kenzok8/openwrt-honk) · [kenzok8/openwrt-tower](https://github.com/kenzok8/openwrt-tower) · 补齐插件来源见 Release 正文 |
+
+## 管理界面
+
+- LuCI 默认走 **HTTP 80**，不再把 HTTP 302 跳转到 HTTPS；HTTPS 443（自签证书）仍可选用。
 
 ## 刷写
 
@@ -47,7 +51,7 @@
     <td align="center" width="140">
       <img src="https://img.shields.io/badge/compiled%20by-grok%20bot-7C3AED?style=for-the-badge" alt="compiled by grok bot"/><br/>
       <sub><b>compiled by grok bot</b></sub><br/>
-      <sub>2026-11-26 · 构建与仓库</sub>
+      <sub>2026-11-28 · 构建与仓库</sub>
     </td>
   </tr>
 </table>
