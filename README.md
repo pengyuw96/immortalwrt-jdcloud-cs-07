@@ -2,34 +2,36 @@
 
 <p align="center">
   <img alt="ImmortalWrt" src="https://img.shields.io/badge/ImmortalWrt-SNAPSHOT-blue?style=flat-square" />
-  <img alt="Kernel" src="https://img.shields.io/badge/Kernel-6.18.52-green?style=flat-square" />
-  <img alt="Date" src="https://img.shields.io/badge/2026--10--04-orange?style=flat-square" />
+  <img alt="Kernel" src="https://img.shields.io/badge/Kernel-6.18.64-green?style=flat-square" />
+  <img alt="Date" src="https://img.shields.io/badge/2026--11--26-orange?style=flat-square" />
   <img alt="Author" src="https://img.shields.io/badge/compiled%20by-grok%20bot-purple?style=flat-square" />
 </p>
 
-面向 **JDCloud RE-CS-07**（`qualcommax/ipq60xx`，`jdcloud,re-cs-07`）的 ImmortalWrt 镜像。
+面向 **JDCloud RE-CS-07**（`qualcommax/ipq60xx`，`jdcloud,re-cs-07`）的 ImmortalWrt 镜像。当前发布为 **12 MiB** 内核分区配置档 `jdcloud_re-cs-07-12m`，有线 NSS，不含 Wi-Fi。
 
-**2026-10-04** · **compiled by grok bot**
+**2026-11-26** · **compiled by grok bot**
 
-**下载：** [Releases](https://github.com/pengyuw96/immortalwrt-jdcloud-cs-07/releases)（软件包版本与源码引用见 Release 正文）
+**下载：** [snapshot-cs07-20261126](https://github.com/pengyuw96/immortalwrt-jdcloud-cs-07/releases/tag/snapshot-cs07-20261126)（软件包版本与源码引用见 Release 正文）
 
 ## 构建摘要
 
 | 项目 | 值 |
 |------|-----|
-| 来源 | [VIKINGYFY/immortalwrt](https://github.com/VIKINGYFY/immortalwrt) [`0fb9b10`](https://github.com/VIKINGYFY/immortalwrt/commit/0fb9b10cb9df51fb076470e1dd93d1c30dd89d83) |
-| 版本 | SNAPSHOT `r0-0fb9b10`（不是官方 25.12.x） |
-| 内核 | Linux 6.18.52 |
-| 目标 | qualcommax/ipq60xx · `jdcloud_re-cs-07` · squashfs |
-| 编译日期 | **2026-10-04**（Asia/Shanghai） |
+| 来源 | [VIKINGYFY/immortalwrt](https://github.com/VIKINGYFY/immortalwrt) [`f9b0ce7`](https://github.com/VIKINGYFY/immortalwrt/commit/f9b0ce7650fdcc7f4793256a3ae43c1132e2bc49) |
+| 版本 | SNAPSHOT `r0-f9b0ce7`（不是官方 25.12.x） |
+| 内核 | Linux 6.18.64 · 12 MiB 内核分区 · compat 2.0 |
+| 目标 | qualcommax/ipq60xx · `jdcloud_re-cs-07-12m` · squashfs |
+| 编译日期 | **2026-11-26**（Asia/Taipei） |
 | 作者 | **compiled by grok bot** |
-| 额外软件包 | [VIKINGYFY/packages](https://github.com/VIKINGYFY/packages) |
+| 软件源 | [ImmortalWrt packages](https://github.com/immortalwrt/packages) · [ImmortalWrt luci](https://github.com/immortalwrt/luci) · [kenzok8/openwrt-clashoo](https://github.com/kenzok8/openwrt-clashoo) · [kenzok8/openwrt-honk](https://github.com/kenzok8/openwrt-honk) · [kenzok8/openwrt-tower](https://github.com/kenzok8/openwrt-tower) |
 
 ## 刷写
 
-- 已在兼容的 OpenWrt / ImmortalWrt 上，用本 Release 的 **sysupgrade**（`*-squashfs-sysupgrade.bin`）。
-- 从京东云原厂系统首次刷入才用 **factory**（`*-squashfs-factory.bin`）。本次 Release 只附带带 LuCI 署名的 sysupgrade。
+- 已在兼容的 OpenWrt / ImmortalWrt 上，且设备已是 **12 MiB HLOS** 分区与配套 U-Boot，用本 Release 的 **sysupgrade**（`*-12m-squashfs-sysupgrade.bin`）。
+- 本镜像不会重分区 eMMC。**不要**对 6 MiB 布局强制升级。
+- 从京东云原厂系统首次刷入才用 **factory**。本次 Release 只附带 sysupgrade。
 - 本镜像 **不含 Wi‑Fi（ath11k）**。刷写前核对型号 **RE-CS-07**。
+- 本镜像已做静态校验与哈希核对，**未经实机刷入验证**。
 
 ## Contributors
 
@@ -45,7 +47,7 @@
     <td align="center" width="140">
       <img src="https://img.shields.io/badge/compiled%20by-grok%20bot-7C3AED?style=for-the-badge" alt="compiled by grok bot"/><br/>
       <sub><b>compiled by grok bot</b></sub><br/>
-      <sub>2026-10-04 · 构建与仓库</sub>
+      <sub>2026-11-26 · 构建与仓库</sub>
     </td>
   </tr>
 </table>
