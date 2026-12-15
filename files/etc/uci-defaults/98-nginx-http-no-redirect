@@ -1,0 +1,8 @@
+#!/bin/sh
+# Serve LuCI on plain HTTP port 80 and keep HTTPS 443 optional.
+# The actual check lives in /usr/share/cs07/nginx-listen-fix.sh so the
+# boot init script can run the same logic when this uci-defaults file is
+# hidden by an overlay whiteout from an earlier flash.
+[ -f /usr/share/cs07/nginx-listen-fix.sh ] || exit 0
+. /usr/share/cs07/nginx-listen-fix.sh
+exit 0

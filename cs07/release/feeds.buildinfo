@@ -1,0 +1,15 @@
+src-git packages https://github.com/immortalwrt/packages.git^aac448d2694378962936c3f2b5cb5b45b68f489f
+src-git luci https://github.com/immortalwrt/luci.git^f510ed8fb75c05df11f00b660bf8a45364b56ac6
+src-git clashoo https://github.com/kenzok8/openwrt-clashoo.git^41f25b6857c2602f96318a4b1029d9979be8ab18
+src-git easytier https://github.com/EasyTier/luci-app-easytier.git^9c51d3f8d2bfcefd039f2ff2354c6a7674293a06
+src-git bandix https://github.com/timsaya/openwrt-bandix.git^e9173f102306a447764b65a2a621bccd524c8c00
+src-git luci_bandix https://github.com/timsaya/luci-app-bandix.git^108369b8da05f01296a3ed0210a2ab60809712e5
+src-git kenzok https://github.com/kenzok8/openwrt-packages.git^0a5f82f01627b5a2a484c8be21a8b0908bd3b027
+src-git quickfile https://github.com/sbwml/luci-app-quickfile.git^ef2ca5d16ad1156539930d8763c3069f6ac4eb12
+src-git watchdog https://github.com/sirpdboy/luci-app-watchdog.git^4c0ad625c7385c20e53aca9bcb78fa4ba518991c
+src-git mosdns https://github.com/sbwml/luci-app-mosdns.git^a8a6caffe04167dbb17407a63463eb4ce7243873
+src-git viking https://github.com/VIKINGYFY/packages.git^32a03d5f3463eb8e76f6c3125b8495fc8f254048
+src-git uugame https://github.com/xiaodoudou/luci-app-uugamebooster.git^3e508b3ddb6a9e5a320d092463b72f5d58359228
+src-git devgateway https://github.com/huladabang/luci-app-device-gateway.git^c593d0d4407dfa4505bf055afa01082ce1af682c
+src-git sqm_nss https://github.com/qosmio/sqm-scripts-nss.git^4b4ed8639229be5e70cf94b73cdf7dbc09e66d5d
+src-git vantage https://github.com/anothaDev/luci-theme-vantage.git^b0f14f6703bf27a628d6a3f0dca8dffd6a9abab6

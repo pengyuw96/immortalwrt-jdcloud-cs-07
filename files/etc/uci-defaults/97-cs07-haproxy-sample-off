@@ -1,0 +1,8 @@
+#!/bin/sh
+# The stock haproxy.cfg is a sample (binds :8080 and :60000).
+# Passwall starts its own haproxy instance, so keep the system service off.
+if [ -x /etc/init.d/haproxy ] && grep -q '^listen my_http_proxy' /etc/haproxy.cfg 2>/dev/null; then
+	/etc/init.d/haproxy disable
+	/etc/init.d/haproxy stop >/dev/null 2>&1
+fi
+exit 0

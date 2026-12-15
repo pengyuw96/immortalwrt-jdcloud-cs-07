@@ -1,0 +1,73 @@
+From: cs07 build <cs07@localhost>
+Subject: [PATCH] gre/mirror: build without the NSS Wi-Fi offload driver
+
+qca-nss-drv leaves the Wi-Fi (wifili) symbols out unless Wi-Fi offload is
+enabled (NSS_DRV_WIFIOFFLOAD_ENABLE, or one of the match / netlink /
+wifi-meshmgr clients is selected). The gre and mirror managers referenced
+them unconditionally and failed at modpost:
+
+    ERROR: modpost: "nss_wifili_get_context" [gre/qca-nss-gre.ko] undefined!
+    ERROR: modpost: "nss_wifi_vdev_set_next_hop" [gre/qca-nss-gre.ko] undefined!
+    ERROR: modpost: "nss_wifili_get_context" [mirror/qca-nss-mirror.ko] undefined!
+
+Both code paths only run for Wi-Fi VAPs, which cannot exist without the
+Wi-Fi offload driver. Keep them unchanged whenever that driver is built
+and compile them out otherwise; the mirror "set nexthop" handler then
+rejects a VAP instead of programming a physical-interface next hop for it.
+
+The Makefile passes -DNSS_CLIENTS_NO_WIFI_OFFLOAD using the same rule as
+qca-nss-drv, so a build with Wi-Fi offload is unaffected.
+
+--- a/gre/nss_connmgr_gre.c
++++ b/gre/nss_connmgr_gre.c
+@@ -1091,6 +1091,7 @@
+ 	 * Set vap next hop if next_dev is configured
+ 	 * TODO: Do this in a more generic manner by checking the dynamic interface type of next_dev
+ 	 */
++#ifndef NSS_CLIENTS_NO_WIFI_OFFLOAD
+ 	if (cfg->next_dev) {
+ 		ret = nss_connmgr_gre_set_wifi_next_hop(cfg->next_dev);
+ 		if (ret) {
+@@ -1099,6 +1100,7 @@
+ 			goto unregister_nss_interface;
+ 		}
+ 	}
++#endif
+ 
+ 	memcpy(&ngii->gre_cfg, cfg, sizeof(*cfg));
+ 	ngii->gre_iftype = NSS_CONNMGR_GRE_IFTYPE_CUSTOM_GRE;
+@@ -1650,6 +1652,7 @@
+ 	unregister_netdevice_notifier(&nss_connmgr_gre_notifier);
+ }
+ 
++#ifndef NSS_CLIENTS_NO_WIFI_OFFLOAD
+ /*
+  * nss_connmgr_gre_set_next_hop()
+  *	Function changes next hop of wifi_vdev to NSS_GRE_INTERFACE
+@@ -1680,6 +1683,7 @@
+ 
+ 	return GRE_SUCCESS;
+ }
++#endif
+ 
+ /*
+  * nss_connmgr_gre_get_hlen()
+--- a/mirror/nss_mirror_ctl.c
++++ b/mirror/nss_mirror_ctl.c
+@@ -481,7 +481,16 @@
+ 	type = nss_dynamic_interface_get_type(nss_ctx, if_num);
+ 
+ 	if (type == NSS_DYNAMIC_INTERFACE_TYPE_VAP) {
++#ifndef NSS_CLIENTS_NO_WIFI_OFFLOAD
+ 		status = nss_wifi_vdev_set_next_hop(nss_wifili_get_context(), if_num, mirror_if_num);
++#else
++		/*
++		 * The NSS Wi-Fi offload driver is not built, so no VAP can exist;
++		 * never program a next hop for one.
++		 */
++		nss_mirror_warn("Invalid nexthop interface:%d type:%d\n", if_num, type);
++		return -1;
++#endif
+ 	} else if (if_num < NSS_MAX_PHYSICAL_INTERFACES) {
+ 		status = nss_phys_if_set_nexthop(nss_ctx, if_num, mirror_if_num);
+ 	} else {

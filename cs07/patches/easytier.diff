@@ -1,0 +1,15 @@
+diff --git a/luci-app-easytier/Makefile b/luci-app-easytier/Makefile
+index aaa3ca6..3fd53ce 100644
+--- a/luci-app-easytier/Makefile
++++ b/luci-app-easytier/Makefile
+@@ -41,6 +41,7 @@ endef
+ 
+ define Package/$(PKG_NAME)/postinst
+ #!/bin/sh
++[ -z "$$IPKG_INSTROOT" ] || exit 0
+ chmod +x /etc/init.d/easytier
+ if [ -f /tmp/easytier_backup ] ; then
+   echo "发现luci备份配置文件/tmp/easytier_backup，开始恢复到/etc/config/easytier"
+diff --git a/luci-app-easytier/root/etc/init.d/easytier b/luci-app-easytier/root/etc/init.d/easytier
+old mode 100644
+new mode 100755

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Same-origin nginx path for luci-app-ttyd when LuCI is served by nginx.
+uci -q batch <<EOC
+set ttyd.@ttyd[0]=ttyd
+set ttyd.@ttyd[0].interface='127.0.0.1'
+set ttyd.@ttyd[0].port='7681'
+set ttyd.@ttyd[0].command='/bin/login'
+set ttyd.@ttyd[0].url_override='/ttyd/'
+commit ttyd
+EOC
+exit 0

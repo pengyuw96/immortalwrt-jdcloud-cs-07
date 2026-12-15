@@ -1,0 +1,27 @@
+diff --git a/luci-app-uugamebooster/Makefile b/luci-app-uugamebooster/Makefile
+index e077deb..8872a92 100644
+--- a/luci-app-uugamebooster/Makefile
++++ b/luci-app-uugamebooster/Makefile
+@@ -34,6 +34,7 @@ PKG_MAINTAINER:=Fork of lmq8267/luci-app-uugamebooster
+ 
+ define Package/$(PKG_NAME)/postinst
+ #!/bin/sh
++[ -z "$$IPKG_INSTROOT" ] || exit 0
+ chmod +x /etc/init.d/uuplugin
+ chmod +x /usr/libexec/uuplugin/*
+ chmod +x /usr/libexec/uuplugin/xt/*
+diff --git a/luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-detect b/luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-detect
+old mode 100644
+new mode 100755
+diff --git a/luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-lib.sh b/luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-lib.sh
+old mode 100644
+new mode 100755
+diff --git a/luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-route-check b/luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-route-check
+old mode 100644
+new mode 100755
+diff --git a/luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-sync b/luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-sync
+old mode 100644
+new mode 100755
+diff --git a/luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-view b/luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-view
+old mode 100644
+new mode 100755

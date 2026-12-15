@@ -1,0 +1,15 @@
+#!/bin/sh /etc/rc.common
+# Run before nginx (START=80). Fixes duplicate listen 80 left in a kept
+# config, including when the uci-defaults script is hidden by a whiteout.
+
+START=78
+STOP=90
+
+boot() {
+	[ -f /usr/share/cs07/nginx-listen-fix.sh ] || return 0
+	. /usr/share/cs07/nginx-listen-fix.sh
+}
+
+start() {
+	boot
+}

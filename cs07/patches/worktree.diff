@@ -1,0 +1,81 @@
+diff --git a/package/qca-nss/qca-nss-clients/Makefile b/package/qca-nss/qca-nss-clients/Makefile
+index f462458268..7d2ed04f2d 100644
+--- a/package/qca-nss/qca-nss-clients/Makefile
++++ b/package/qca-nss/qca-nss-clients/Makefile
+@@ -1,7 +1,7 @@
+ include $(TOPDIR)/rules.mk
+ 
+ PKG_NAME:=qca-nss-clients
+-PKG_RELEASE:=13
++PKG_RELEASE:=14
+ 
+ PKG_SOURCE_URL:=https://git.codelinaro.org/clo/qsdk/oss/lklm/nss-clients.git
+ PKG_SOURCE_PROTO:=git
+@@ -501,6 +501,14 @@ $(eval $(call NssClientModule,match,match))
+ $(eval $(call NssClientModule,mirror,mirror))
+ $(eval $(call NssClientModule,wifi-meshmgr,wifi-meshmgr))
+ 
++# qca-nss-drv only carries the Wi-Fi (wifili) symbols when Wi-Fi offload is enabled, either
++# explicitly or through one of its client packages. Mirror that rule so the gre and mirror
++# managers do not reference symbols the core driver does not export.
++NSS_WIFI_OFFLOAD_PACKAGES:=kmod-qca-nss-drv-match kmod-qca-nss-drv-netlink kmod-qca-nss-drv-wifi-meshmgr
++ifeq ($(strip $(CONFIG_NSS_DRV_WIFIOFFLOAD_ENABLE) $(foreach package,$(NSS_WIFI_OFFLOAD_PACKAGES),$(CONFIG_PACKAGE_$(package)))),)
++EXTRA_CFLAGS += -DNSS_CLIENTS_NO_WIFI_OFFLOAD
++endif
++
+ EXTRA_CFLAGS += \
+ 	-Wno-missing-prototypes \
+ 	-Wno-missing-declarations \
+diff --git a/package/utils/busybox/Config-defaults.in b/package/utils/busybox/Config-defaults.in
+index f1ba591f43..afb7f48e49 100644
+--- a/package/utils/busybox/Config-defaults.in
++++ b/package/utils/busybox/Config-defaults.in
+@@ -255,8 +255,7 @@ config BUSYBOX_DEFAULT_FEATURE_EDITING_VI
+ 	default n
+ config BUSYBOX_DEFAULT_FEATURE_EDITING_HISTORY
+ 	int
+-	default 256 if SMALL_FLASH || LOW_MEMORY_FOOTPRINT
+-	default 2000
++	default 256
+ config BUSYBOX_DEFAULT_FEATURE_EDITING_SAVEHISTORY
+ 	bool
+ 	default y
+@@ -2679,7 +2678,7 @@ config BUSYBOX_DEFAULT_FEATURE_TRACEROUTE_VERBOSE
+ 	default y
+ config BUSYBOX_DEFAULT_FEATURE_TRACEROUTE_USE_ICMP
+ 	bool
+-	default y
++	default n
+ config BUSYBOX_DEFAULT_TUNCTL
+ 	bool
+ 	default n
+@@ -3243,7 +3242,7 @@ config BUSYBOX_DEFAULT_FEATURE_SH_READ_FRAC
+ 	default n
+ config BUSYBOX_DEFAULT_FEATURE_SH_HISTFILESIZE
+ 	bool
+-	default y
++	default n
+ config BUSYBOX_DEFAULT_FEATURE_SH_EMBEDDED_SCRIPTS
+ 	bool
+ 	default n
+diff --git a/target/linux/qualcommax/config-6.18 b/target/linux/qualcommax/config-6.18
+index b9164b1593..f991ca01a3 100644
+--- a/target/linux/qualcommax/config-6.18
++++ b/target/linux/qualcommax/config-6.18
+@@ -663,3 +663,16 @@ CONFIG_ZONE_DMA32=y
+ CONFIG_ZSTD_COMMON=y
+ CONFIG_ZSTD_COMPRESS=y
+ CONFIG_ZSTD_DECOMPRESS=y
++
++#
++# CS-07: kernel tracing setup of the 2026-12-10 image, kept so the behaviour of the
++# running firmware does not change. The options with an OpenWrt-level switch
++# (FUNCTION_TRACER, KPROBES, PERF_EVENTS, OSNOISE/TIMERLAT, BPF_EVENTS, ...) are in .config.
++#
++CONFIG_SCHEDSTATS=y
++CONFIG_BOOTTIME_TRACING=y
++CONFIG_TRACER_SNAPSHOT=y
++
++# defaults for kernel symbols that only appear with them
++# CONFIG_BOOT_CONFIG_FORCE is not set
++# CONFIG_BOOT_CONFIG_EMBED is not set
