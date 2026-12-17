@@ -1,0 +1,7 @@
+#!/bin/sh
+# Migrate the previous distribution default without changing custom ports.
+[ -x /usr/bin/qbittorrent-nox ] || exit 0
+if [ "$(uci -q get qbittorrent.config.http_port)" = 8080 ]; then
+    uci set qbittorrent.config.http_port=18080 && uci commit qbittorrent || exit 1
+fi
+exit 0

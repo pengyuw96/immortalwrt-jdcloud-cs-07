@@ -47,11 +47,11 @@ return view.extend({
 
 	render(data) {
 		let m, s, o;
-		let webport = uci.get(data[0], 'config', 'http_port') || '8080';
+		let webport = uci.get(data[0], 'config', 'http_port') || '18080';
 
 		m = new form.Map('qbittorrent', _('qBittorrent'),
 			_('qBittorrent is a bittorrent client programmed in C++ / Qt.<br />' +
-				'Default login username is <code>admin</code> and password is <code>adminadmin</code>.'));
+				'First login: admin. Read /etc/qBittorrent/initial-password over SSH, then change it in qBittorrent and delete the file.'));
 
 		s = m.section(form.TypedSection);
 		s.anonymous = true;
@@ -76,7 +76,7 @@ return view.extend({
 
 		o = s.option(form.Value, 'http_port', _('Listen port'));
 		o.datatype = 'port';
-		o.default = '8080';
+		o.default = '18080';
 		o.rmempty = false;
 
 		o = s.option(form.Value, 'download_dir', _('Download path'));

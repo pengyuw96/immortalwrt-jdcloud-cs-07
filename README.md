@@ -56,11 +56,17 @@
 | DNS 与分流 | AdGuard Home、MosDNS 5.3.4、SmartDNS 48.5、Clashoo、PassWall、PBR、设备独立网关 |
 | 网络与互联 | EasyTier 2.7.0、ZeroTier 1.16.2、WireGuard、DDNS-Go、UPnP、FullCone NAT |
 | 加速与监控 | 有线 NSS、SQM、UU 游戏加速器、Bandix、LuCI Statistics、Watchcat、Watchdog |
-| 管理与存储 | Vantage、ttyd、DiskMan、QuickFile、Samba 4、Transmission、微信推送、网络唤醒 |
+| 管理与存储 | Vantage、ttyd、DiskMan、QuickFile、Samba 4、qBittorrent、微信推送、网络唤醒 |
 
 ## 从 main 构建
 
 12 月 16 日在独立副本上重建索引并运行两次 `make defconfig`。原有内置软件包选择、内核和 NSS 选项保持一致。首次扫描出现依赖警告，包括 UU 声明的 `libstdcpp6`。旧镜像清单包含该库，更新后的完整构建仍待验证。
+
+### qBittorrent 5.3 WebUI
+
+当前源码默认编入标准 qBittorrent 与 LuCI，服务默认关闭。启用后通过 LAN IPv4 和 LuCI 配置的端口访问，默认 18080。保留配置升级时，旧的 8080 自动迁移到 18080，其他自定义端口保持不变。每次启动按新版 [WebUI] 写入端口，并传递 --webui-port。启用 CSRF 和中文界面，关闭自动添加公共 Tracker。
+
+全新配置或沿用旧出厂密码时，首次启用生成随机密码。用户名为 admin。通过 SSH 执行 `cat /etc/qBittorrent/initial-password`，妥善保存后删除该文件。已经自定义的密码保留。旧版已发布镜像不会随源码变更自动更新。
 
 在支持符号链接的 Linux 文件系统上克隆仓库，安装 ImmortalWrt 构建依赖后执行以下命令。首次构建仍需联网下载内核和软件包的上游源文件。
 
