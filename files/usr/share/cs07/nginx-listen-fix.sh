@@ -6,7 +6,6 @@
 
 cs07_nginx_listen_fix() {
 	uci -q get nginx._lan >/dev/null || return 0
-	uci -q delete nginx._redirect2ssl
 
 	. /lib/functions.sh
 
@@ -33,8 +32,14 @@ cs07_nginx_listen_fix() {
 		esac
 	}
 
-	config_load nginx
+	config_load nginx || return 1
 	config_list_foreach _lan listen check_listen
+	# Avoid committing unrelated staged settings on an unchanged boot.
+	if uci -q get nginx._redirect2ssl >/dev/null; then
+		uci -q delete nginx._redirect2ssl || return 1
+	elif [ "$dups" = 0 ] && [ "$have_http" = 1 ] && [ "$have_http6" = 1 ]; then
+		return 0
+	fi
 
 	if [ "$dups" = 1 ]; then
 		uci -q delete nginx._lan.listen
